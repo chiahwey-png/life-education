@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國小生命教育可列印卡牌與學習單（A4 列印版）</title>
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: #EAE5DF;
+    color: #26221F;
+  }
+
+  .toolbar {
+    position: sticky; top: 0; z-index: 10;
+    background: #3B2E26; color: #FFF;
+    padding: 12px 18px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .toolbar a, .toolbar button {
+    background: #FFF; color: #2E2A27; border: none; text-decoration: none;
+    padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 14px;
+    cursor: pointer; font-family: inherit;
+  }
+  .toolbar button.print-btn { background: #F2B84B; color: #2B210B; }
+
+  .page {
+    width: 210mm;
+    min-height: 280mm;
+    background: #FFFFFF;
+    margin: 14px auto;
+    padding: 12mm;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    page-break-after: always;
+    position: relative;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  .page-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 3px solid #3B2E26; padding-bottom: 6px; margin-bottom: 10px;
+  }
+  .page-header h2 { margin: 0; font-size: 18pt; }
+  .page-header .meta { font-size: 10pt; color: #665D56; font-weight: 700; }
+
+  .student-info {
+    font-size: 11pt; margin-bottom: 10px; font-weight: 700;
+    display: flex; justify-content: space-between;
+  }
+
+  .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .card-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+
+  .cut-card {
+    border: 2px dashed #8B8076;
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+    background: #FFFDFB;
+    position: relative;
+    break-inside: avoid;
+  }
+  .cut-card::before {
+    content: "✂"; position: absolute; top: -9px; left: 8px;
+    background: #FFF; padding: 0 2px; font-size: 10px; color: #8B8076;
+  }
+  .emo-joy { background: #FFF7CC; border-color: #D4AC2B; }
+  .emo-anger { background: #FFE3E0; border-color: #D45F55; }
+  .emo-sad { background: #DEEEFB; border-color: #4D8AC2; }
+  .emo-fear { background: #E9EBEF; border-color: #5D6270; }
+  .emo-calm { background: #DEF5E6; border-color: #4A9C6A; }
+
+  .face-xl { font-size: 38pt; line-height: 1.1; }
+  .section-title {
+    background: #F4EDE4; border-left: 5px solid #E07A5F;
+    padding: 5px 10px; font-weight: 800; font-size: 11.5pt; margin: 12px 0 8px;
+  }
+  .section-title.teal { border-left-color: #3D7E80; background: #EAF5F5; }
+  .section-title.purple { border-left-color: #6A5D9E; background: #F1EDFA; }
+
+  .box {
+    border: 2px solid #5D534C; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+  }
+  .write-line { border-bottom: 1.5px solid #999; height: 26px; margin-bottom: 4px; }
+
+  table.check { width: 100%; border-collapse: collapse; font-size: 10pt; margin-top: 6px; }
+  table.check th, table.check td { border: 1.5px solid #5D534C; padding: 5px 6px; }
+  table.check th { background: #F4EDE4; }
+  .center { text-align: center; }
+
+  /* Emotion bottle SVG */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+
+  /* Postcard */
+  .postcard {
+    border: 3px solid #6A5D9E; border-radius: 12px; padding: 12px;
+    background: #FCFAFF; display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px;
+    min-height: 92mm;
+  }
+  .postcard-right { border-left: 2px dashed #A89EC9; padding-left: 12px; position: relative; }
+  .stamp {
+    width: 24mm; height: 28mm; border: 2px dashed #6A5D9E;
+    margin-left: auto; display: flex; align-items: center; justify-content: center;
+    font-size: 9pt; color: #6A5D9E; font-weight: 700; text-align: center;
+  }
+
+  .money-bill {
+    border: 2px dashed #5B4A96; border-radius: 8px; padding: 8px 10px;
+    background: #F4F0FC; display: flex; justify-content: space-between; align-items: center;
+    font-weight: 900; color: #46377A;
+  }
+
+  @media print {
+    body { background: #FFF; }
+    .toolbar { display: none !important; }
+    .page { margin: 0; box-shadow: none; width: auto; min-height: auto; padding: 4mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+    <strong>🖨️ A4 可列印教材跳轉：</strong>
+    <a href="#p1">低年級卡牌</a>
+    <a href="#p2">低年級學習單</a>
+    <a href="#p3">中年級卡牌</a>
+    <a href="#p4">中年級學習單</a>
+    <a href="#p5">高年級卡牌與代幣</a>
+    <a href="#p6">高年級寶物與明信片</a>
+  </div>
+  <button class="print-btn" onclick="window.print()">列印全套 A4（Ctrl+P）</button>
+</div>
+
+<!-- ==================== Page 1: 低年級 卡牌 ==================== -->
+<section class="page" id="p1">
+  <div class="page-header">
+    <h2>🐣 低年級教具｜情緒臉譜卡 & 魔法安撫卡</h2>
+    <span class="meta">第 1 頁 ｜ 建議印在較厚紙張沿虛線剪開</span>
+  </div>
+
+  <div class="section-title">一、 情緒臉譜卡（每人剪 1 套，舉牌遊戲《情緒怪獸大變身》使用，此頁含 2 套）</div>
+  <div class="card-grid-5" style="margin-bottom:8px;">
+    <div class="cut-card emo-joy"><div class="face-xl">😄</div><strong>快樂黃</strong><div style="font-size:8.5pt;">輕飄飄想笑</div></div>
+    <div class="cut-card emo-anger"><div class="face-xl">😠</div><strong>生氣紅</strong><div style="font-size:8.5pt;">臉熱熱握拳</div></div>
+    <div class="cut-card emo-sad"><div class="face-xl">😢</div><strong>難過藍</strong><div style="font-size:8.5pt;">眼酸沒力氣</div></div>
+    <div class="cut-card emo-fear"><div class="face-xl">😨</div><strong>害怕黑</strong><div style="font-size:8.5pt;">心跳快緊張</div></div>
+    <div class="cut-card emo-calm"><div class="face-xl">😌</div><strong>平靜綠</strong><div style="font-size:8.5pt;">呼吸順安心</div></div>
+  </div>
+  <div class="card-grid-5" style="margin-bottom:14px;">
+    <div class="cut-card emo-joy"><div class="face-xl">😄</div><strong>快樂黃</strong><div style="font-size:8.5pt;">輕飄飄想笑</div></div>
+    <div class="cut-card emo-anger"><div class="face-xl">😠</div><strong>生氣紅</strong><div style="font-size:8.5pt;">臉熱熱握拳</div></div>
+    <div class="cut-card emo-sad"><div class="face-xl">😢</div><strong>難過藍</strong><div style="font-size:8.5pt;">眼酸沒力氣</div></div>
+    <div class="cut-card emo-fear"><div class="face-xl">😨</div><strong>害怕黑</strong><div style="font-size:8.5pt;">心跳快緊張</div></div>
+    <div class="cut-card emo-calm"><div class="face-xl">😌</div><strong>平靜綠</strong><div style="font-size:8.5pt;">呼吸順安心</div></div>
+  </div>
+
+  <div class="section-title">二、 魔法安撫卡（讓情緒怪獸變平靜的 6 個法寶）</div>
+  <div class="card-grid-3" style="margin-bottom:14px;">
+    <div class="cut-card"><div style="font-size:28pt;">🫧</div><strong>氣球深呼吸</strong><div style="font-size:9pt;">吸氣聞花香 4 秒<br>吐氣吹蠟燭 4 秒</div></div>
+    <div class="cut-card"><div style="font-size:28pt;">🐢</div><strong>烏龜數到十</strong><div style="font-size:9pt;">雙手抱胸縮起來<br>慢慢從 1 數到 10</div></div>
+    <div class="cut-card"><div style="font-size:28pt;">💧</div><strong>喝口魔法水</strong><div style="font-size:9pt;">慢慢喝一小口水<br>把心裡的火澆熄</div></div>
+    <div class="cut-card"><div style="font-size:28pt;">🤗</div><strong>給自己抱抱</strong><div style="font-size:9pt;">雙手拍拍肩膀說：<br>「我先休息一下」</div></div>
+    <div class="cut-card"><div style="font-size:28pt;">🖍️</div><strong>畫出怪獸</strong><div style="font-size:9pt;">把生氣或害怕怪獸<br>畫在紙上關起來</div></div>
+    <div class="cut-card"><div style="font-size:28pt;">🙋</div><strong>找大人幫忙</strong><div style="font-size:9pt;">「老師，我現在很<br>＿＿＿，需要幫忙」</div></div>
+  </div>
+
+  <div class="section-title">三、 生活情境卡（小組抽卡演出或老師唸題目）</div>
+  <div class="card-grid-2">
+    <div class="cut-card" style="text-align:left; font-size:10pt;">① 排隊玩溜滑梯時，有人突然插到你前面。</div>
+    <div class="cut-card" style="text-align:left; font-size:10pt;">② 不小心弄丟最喜歡的橡皮擦，找都找不到。</div>
+    <div class="cut-card" style="text-align:left; font-size:10pt;">③ 好朋友下課主動分你一顆他最喜歡的糖果。</div>
+    <div class="cut-card" style="text-align:left; font-size:10pt;">④ 老師說明天要去健康中心打預防針。</div>
+    <div class="cut-card" style="text-align:left; font-size:10pt;">⑤ 練習很久的跳繩，終於成功連續跳 10 下！</div>
+    <div class="cut-card" style="text-align:left; font-size:10pt;">⑥ 要上台自我介紹時，突然忘記下一句話。</div>
+    <div class="cut-card" style="text-align:left; font-size:10pt;">⑦ 回家後跟家人安靜一起看繪本聽故事。</div>
+    <div class="cut-card" style="text-align:left; font-size:10pt;">⑧ 同學不小心打翻水，弄濕你畫很久的畫。</div>
+  </div>
+</section>
+
+<!-- ==================== Page 2: 低年級 學習單與自評 ==================== -->
+<section class="page" id="p2">
+  <div class="page-header">
+    <h2>🐣 我的情緒天氣瓶與不一樣的我</h2>
+    <span class="meta">第 2 頁 ｜ 低年級學習單＋自我檢核表</span>
+  </div>
+  <div class="student-info">
+    <span>班級：＿＿年＿＿班　　姓名：＿＿＿＿＿＿＿</span>
+    <span>日期：＿＿月＿＿日</span>
+  </div>
+
+  <div class="two-col">
+    <div class="box" style="text-align:center;">
+      <strong>一、我的心情天氣瓶</strong>
+      <div style="font-size:9pt; color:#666; margin-bottom:6px;">把這星期心裡出現的情緒顏色塗進瓶子裡！<br>（🟡快樂 🔴生氣 🔵難過 ⚫害怕 🟢平靜）</div>
+      <svg viewBox="0 0 180 230" width="175" height="220">
+        <rect x="64" y="10" width="52" height="22" rx="6" fill="#E8D8C8" stroke="#3B2E26" stroke-width="3"/>
+        <path d="M58 32 L58 58 Q30 74 30 112 L30 198 Q30 218 52 218 L128 218 Q150 218 150 198 L150 112 Q150 74 122 58 L122 32 Z" fill="#FFFFFF" stroke="#3B2E26" stroke-width="4"/>
+        <line x1="32" y1="180" x2="148" y2="180" stroke="#DDD" stroke-dasharray="5,5" stroke-width="2"/>
+        <line x1="32" y1="142" x2="148" y2="142" stroke="#DDD" stroke-dasharray="5,5" stroke-width="2"/>
+        <line x1="34" y1="104" x2="146" y2="104" stroke="#DDD" stroke-dasharray="5,5" stroke-width="2"/>
+      </svg>
+    </div>
+    <div>
+      <div class="box" style="min-height:118px;">
+        <strong>二、我喜歡我自己！</strong>
+        <div style="font-size:9pt; color:#666;">畫出或寫下 1 個你最喜歡自己的地方（會笑、會幫忙、跑步快…）：</div>
+        <div style="height:68px;"></div>
+      </div>
+      <div class="box">
+        <strong>三、圈出 2 個我最喜歡的冷靜魔法：</strong>
+        <div style="font-size:10.5pt; line-height:2;">
+          ◯ 🫧 氣球深呼吸　　◯ 🐢 烏龜數到十<br>
+          ◯ 💧 喝口魔法水　　◯ 🤗 給自己抱抱<br>
+          ◯ 🖍️ 畫出怪獸　　　◯ 🙋 找大人幫忙
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">四、我的小挑戰自我檢核表（打 ✓ 或塗上喜歡的顏色）</div>
+  <table class="check">
+    <thead><tr><th>我今天的小挑戰</th><th width="20%" class="center">做到了 👍</th><th width="20%" class="center">還在練習 ⛽</th></tr></thead>
+    <tbody>
+      <tr><td>1. 我能說出或舉牌指出心情是什麼顏色。</td><td class="center">☐</td><td class="center">☐</td></tr>
+      <tr><td>2. 我知道生氣或緊張時，身體會有感覺（如心跳快）。</td><td class="center">☐</td><td class="center">☐</td></tr>
+      <tr><td>3. 我會用「說的」或「畫的」表達心情，沒有打人。</td><td class="center">☐</td><td class="center">☐</td></tr>
+      <tr><td>4. 我知道我和同學對同一件事，感覺可以不一樣。</td><td class="center">☐</td><td class="center">☐</td></tr>
+      <tr><td>5. 我認識至少 2 個讓自己變平靜的方法。</td><td class="center">☐</td><td class="center">☐</td></tr>
+      <tr><td>6. 玩氣球遊戲時，球掉了我有說「沒關係，再來一次」。</td><td class="center">☐</td><td class="center">☐</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box" style="margin-top:10px; background:#FFFBF3;">
+    <strong>👨‍👩‍👧 親師聯絡小任務：</strong>回家分享一個冷靜魔法，並請家人寫一句鼓勵的話：<br>
+    <div class="write-line"></div>
+  </div>
+</section>
+
+<!-- ==================== Page 3: 中年級 卡牌 ==================== -->
+<section class="page" id="p3">
+  <div class="page-header">
+    <h2>🧩 中年級教具｜想要 vs. 需要卡 & 同理救援卡</h2>
+    <span class="meta">第 3 頁 ｜ 每組剪 1 套進行分類與情境挑戰</span>
+  </div>
+
+  <div class="section-title teal">一、「想要 vs. 需要」分類卡（12 張｜請分為：需要 / 想要 / 灰色地帶討論區）</div>
+  <div class="card-grid-3" style="margin-bottom:14px;">
+    <div class="cut-card"><div style="font-size:24pt;">💧</div><strong>乾淨的白開水</strong></div>
+    <div class="cut-card"><div style="font-size:24pt;">🎮</div><strong>最新款手機遊戲</strong></div>
+    <div class="cut-card"><div style="font-size:24pt;">🏠</div><strong>安全的家</strong></div>
+    <div class="cut-card"><div style="font-size:24pt;">🧸</div><strong>限量版公仔玩具</strong></div>
+    <div class="cut-card"><div style="font-size:24pt;">🏥</div><strong>生病時看醫生</strong></div>
+    <div class="cut-card"><div style="font-size:24pt;">👟</div><strong>每天換新的球鞋</strong></div>
+    <div class="cut-card"><div style="font-size:24pt;">🍱</div><strong>營養的三餐</strong></div>
+    <div class="cut-card"><div style="font-size:24pt;">🤗</div><strong>家人的關愛與擁抱</strong></div>
+    <div class="cut-card"><div style="font-size:24pt;">🎒</div><strong>貴貴的名牌書包</strong></div>
+    <div class="cut-card"><div style="font-size:24pt;">😴</div><strong>充足的睡眠</strong></div>
+    <div class="cut-card"><div style="font-size:24pt;">💵</div><strong>花不完的零用錢</strong></div>
+    <div class="cut-card"><div style="font-size:24pt;">🤝</div><strong>可以說話的好朋友</strong></div>
+  </div>
+
+  <div class="section-title teal">二、同理救援情境卡（6 張｜每組討論「地雷句」與「同理魔法句」）</div>
+  <div class="card-grid-2">
+    <div class="cut-card" style="text-align:left; font-size:9.5pt;"><strong>情境 1｜考差難過</strong><br>好朋友期中考退步很多，趴在桌上偷偷哭。</div>
+    <div class="cut-card" style="text-align:left; font-size:9.5pt;"><strong>情境 2｜比賽失誤</strong><br>大隊接力時同學不小心掉棒，輸了比賽一直道歉。</div>
+    <div class="cut-card" style="text-align:left; font-size:9.5pt;"><strong>情境 3｜新同學孤單</strong><br>轉學生下課都一個人坐在位子上，看起來很緊張。</div>
+    <div class="cut-card" style="text-align:left; font-size:9.5pt;"><strong>情境 4｜被打斷說話</strong><br>你分享開心事，朋友打斷說：「我的比你更好玩！」</div>
+    <div class="cut-card" style="text-align:left; font-size:9.5pt;"><strong>情境 5｜打翻午餐湯</strong><br>同學不小心弄濕你的桌面與聯絡簿，嚇到不知所措。</div>
+    <div class="cut-card" style="text-align:left; font-size:9.5pt;"><strong>情境 6｜寫作業卡關</strong><br>弟妹寫功課擦破紙，氣到把橡皮擦丟在地上。</div>
+  </div>
+  <div class="box" style="margin-top:14px; background:#F2FAFA; border-color:#3D7E80;">
+    <strong>💬 同理句型鷹架（剪下貼在黑板或桌上）：</strong><br>
+    「當我看到他＿＿＿＿＿＿＿＿，我覺得他心裡可能＿＿＿＿＿＿＿＿，所以我可以說：『＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿。』」
+  </div>
+</section>
+
+<!-- ==================== Page 4: 中年級 學習單 ==================== -->
+<section class="page" id="p4">
+  <div class="page-header">
+    <h2>🧩 我的破關大補帖與擁有一百分</h2>
+    <span class="meta">第 4 頁 ｜ 中年級反思學習單＋自評互評</span>
+  </div>
+  <div class="student-info">
+    <span>班級：＿＿年＿＿班　　姓名：＿＿＿＿＿＿＿</span>
+    <span>日期：＿＿月＿＿日</span>
+  </div>
+
+  <div class="two-col">
+    <div class="box" style="text-align:center;">
+      <strong>一、圓來如此：我已經擁有的資源圓餅圖</strong>
+      <div style="font-size:8.8pt; color:#666;">畫線切塊寫出你擁有的健康、家人、朋友、興趣、安全…</div>
+      <svg viewBox="0 0 200 200" width="175" height="175" style="margin-top:6px;">
+        <circle cx="100" cy="100" r="88" fill="#FFFDF8" stroke="#3D7E80" stroke-width="4"/>
+        <line x1="100" y1="12" x2="100" y2="188" stroke="#C5DDDD" stroke-dasharray="5,5" stroke-width="2"/>
+        <line x1="12" y1="100" x2="188" y2="100" stroke="#C5DDDD" stroke-dasharray="5,5" stroke-width="2"/>
+        <circle cx="100" cy="100" r="4" fill="#3D7E80"/>
+      </svg>
+    </div>
+    <div>
+      <div class="box">
+        <strong>二、體驗挫折（非慣用手寫字）的心情：</strong><br>
+        <span style="font-size:9.5pt;">☐ 好氣餒　☐ 好想放棄　☐ 有趣想挑戰　☐ 其他：＿＿＿</span>
+        <div style="font-size:9pt; color:#555; margin-top:4px;">生活中我曾遇到「卡關」的事：</div>
+        <div class="write-line"></div>
+      </div>
+      <div class="box">
+        <strong>三、我的 AQ 破關小策略（勾選或自填）：</strong><br>
+        <span style="font-size:9.5pt; line-height:1.8;">
+          ☐ 深呼吸三次　☐ 找老師或家人求助<br>
+          ☐ 告訴自己「這次失敗，下次可以更好」<br>
+          ☐ 其他好方法：＿＿＿＿＿＿＿＿＿＿＿＿
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <strong>四、同理心放大鏡（換句話說）</strong><br>
+    如果好朋友期中考退步難過得哭了：<br>
+    ❌ 我<strong>不會</strong>說：「＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿」<br>
+    💛 我<strong>會</strong>說：「＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿」
+  </div>
+
+  <div class="section-title teal">五、自我檢核 & 組員快閃互評</div>
+  <table class="check">
+    <thead><tr><th>檢核項目</th><th width="16%" class="center">超有把握</th><th width="16%" class="center">大概可以</th><th width="16%" class="center">再練習</th></tr></thead>
+    <tbody>
+      <tr><td>1. 我能說出卡關時的身體／心情反應與 2 個 AQ 方法。</td><td class="center">☐</td><td class="center">☐</td><td class="center">☐</td></tr>
+      <tr><td>2. 盲人導引中，我有替夥伴著想、放慢腳步保護安全。</td><td class="center">☐</td><td class="center">☐</td><td class="center">☐</td></tr>
+      <tr><td>3. 我能分辨「地雷句」與「同理安慰句」。</td><td class="center">☐</td><td class="center">☐</td><td class="center">☐</td></tr>
+      <tr><td>4. 我能說出「需要」與「想要」的差別，並舉出例子。</td><td class="center">☐</td><td class="center">☐</td><td class="center">☐</td></tr>
+    </tbody>
+  </table>
+  <div style="font-size:10pt; margin-top:8px;">
+    <strong>🤝 我最想感謝的組員是</strong>＿＿＿＿＿＿，因為他／她：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿。
+  </div>
+</section>
+
+<!-- ==================== Page 5: 高年級 卡牌與代幣 ==================== -->
+<section class="page" id="p5">
+  <div class="page-header">
+    <h2>🎒 高年級教具｜生命背包 9 張卡 & 拍賣會代幣</h2>
+    <span class="meta">第 5 頁 ｜ 每位學生 1 份（可剪下反扣進行捨棄遊戲）</span>
+  </div>
+
+  <div class="section-title purple">一、我的生命背包卡片（填寫 9 樣最重要的人、事、物 → 放下 3 → 再放下 3 → 留 3 寶物）</div>
+  <div class="card-grid-3" style="margin-bottom:14px;">
+    <div class="cut-card" style="min-height:92px;"><strong>❤️ 人際與愛 #1</strong><div class="write-line" style="margin-top:26px;"></div></div>
+    <div class="cut-card" style="min-height:92px;"><strong>❤️ 人際與愛 #2</strong><div class="write-line" style="margin-top:26px;"></div></div>
+    <div class="cut-card" style="min-height:92px;"><strong>❤️ 人際與愛 #3</strong><div class="write-line" style="margin-top:26px;"></div></div>
+    <div class="cut-card" style="min-height:92px;"><strong>🚀 夢想與經歷 #1</strong><div class="write-line" style="margin-top:26px;"></div></div>
+    <div class="cut-card" style="min-height:92px;"><strong>🚀 夢想與經歷 #2</strong><div class="write-line" style="margin-top:26px;"></div></div>
+    <div class="cut-card" style="min-height:92px;"><strong>🚀 夢想與經歷 #3</strong><div class="write-line" style="margin-top:26px;"></div></div>
+    <div class="cut-card" style="min-height:92px;"><strong>✨ 身心／物品 #1</strong><div class="write-line" style="margin-top:26px;"></div></div>
+    <div class="cut-card" style="min-height:92px;"><strong>✨ 身心／物品 #2</strong><div class="write-line" style="margin-top:26px;"></div></div>
+    <div class="cut-card" style="min-height:92px;"><strong>✨ 身心／物品 #3</strong><div class="write-line" style="margin-top:26px;"></div></div>
+  </div>
+
+  <div class="section-title purple">二、人生拍賣會虛擬資產（共 100 萬元，每組剪 1 份用於競標）</div>
+  <div class="card-grid-2" style="gap:7px;">
+    <div class="money-bill"><span>人生無限銀行</span><span style="font-size:15pt;">$ 20 萬</span></div>
+    <div class="money-bill"><span>人生無限銀行</span><span style="font-size:15pt;">$ 20 萬</span></div>
+    <div class="money-bill"><span>人生無限銀行</span><span style="font-size:15pt;">$ 20 萬</span></div>
+    <div class="money-bill"><span>人生無限銀行</span><span style="font-size:15pt;">$ 10 萬</span></div>
+    <div class="money-bill"><span>人生無限銀行</span><span style="font-size:15pt;">$ 10 萬</span></div>
+    <div class="money-bill"><span>人生無限銀行</span><span style="font-size:15pt;">$ 10 萬</span></div>
+    <div class="money-bill"><span>人生無限銀行</span><span style="font-size:15pt;">$ 5 萬</span></div>
+    <div class="money-bill"><span>人生無限銀行</span><span style="font-size:15pt;">$ 5 萬</span></div>
+  </div>
+  <div style="font-size:9pt; color:#666; margin-top:10px; text-align:center;">
+    💡 老師小提醒：高年級割捨活動建議請學生<strong>「反扣蓋上」</strong>而非強制撕毀，最後再提醒：「這些寶物此刻都還在你身邊！」
+  </div>
+</section>
+
+<!-- ==================== Page 6: 高年級 學習單與明信片 ==================== -->
+<section class="page" id="p6">
+  <div class="page-header">
+    <h2>🎒 我的最後三樣寶物與感謝明信片</h2>
+    <span class="meta">第 6 頁 ｜ 高年級深度反思單＋自評表</span>
+  </div>
+  <div class="student-info">
+    <span>班級：＿＿年＿＿班　　姓名：＿＿＿＿＿＿＿</span>
+    <span>日期：＿＿月＿＿日</span>
+  </div>
+
+  <div class="box">
+    <strong>一、歷經兩波捨棄後，留在「生命背包」最後的三樣寶物與理由：</strong>
+    <div style="font-size:10pt; line-height:2.1; margin-top:4px;">
+      1. 寶物：＿＿＿＿＿＿＿＿＿＿　留到最後的原因：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿<br>
+      2. 寶物：＿＿＿＿＿＿＿＿＿＿　留到最後的原因：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿<br>
+      3. 寶物：＿＿＿＿＿＿＿＿＿＿　留到最後的原因：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+    </div>
+    <div style="font-size:9.8pt; margin-top:4px;">
+      <strong>反思：</strong>我平常花最多時間的事情，跟這 3 樣寶物一樣嗎？發現了什麼？<div class="write-line"></div>
+    </div>
+  </div>
+
+  <div class="section-title purple">二、感謝與珍惜明信片（寫給一位你留在最後、或平常容易忘記說謝謝的人／或自己！）</div>
+  <div class="postcard">
+    <div>
+      <strong style="color:#5B4A96;">親愛的 ＿＿＿＿＿＿＿＿：</strong>
+      <div style="font-size:8.8pt; color:#666; margin:4px 0;">（寫下 1 件你記得他對你的好，以及 1 句謝謝或祝福）</div>
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+      <div class="write-line"></div>
+      <div style="text-align:right; font-weight:700; margin-top:6px;">＿＿＿＿＿＿ 敬上</div>
+    </div>
+    <div class="postcard-right">
+      <div class="stamp">貼上<br>一顆真心<br>郵票 ❤️</div>
+      <div style="margin-top:26px; font-size:9.5pt; font-weight:700; color:#5B4A96;">
+        TO：＿＿＿＿＿＿＿＿<br><br>
+        這週我願意為你做的<br>一個珍惜小行動：
+        <div class="write-line"></div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title purple">三、自我檢核表（4 非常符合 ／ 3 大致符合 ／ 2 稍微符合 ／ 1 還在思考）</div>
+  <table class="check">
+    <thead><tr><th>檢核項目</th><th width="8%" class="center">4</th><th width="8%" class="center">3</th><th width="8%" class="center">2</th><th width="8%" class="center">1</th></tr></thead>
+    <tbody>
+      <tr><td>1. 我在生命背包活動中認真思考每一次取捨。</td><td class="center">☐</td><td class="center">☐</td><td class="center">☐</td><td class="center">☐</td></tr>
+      <tr><td>2. 我能說出留下最後三樣寶物背後的真實理由。</td><td class="center">☐</td><td class="center">☐</td><td class="center">☐</td><td class="center">☐</td></tr>
+      <tr><td>3. 當同學的選擇跟我不同時，我能尊重傾聽、不嘲笑。</td><td class="center">☐</td><td class="center">☐</td><td class="center">☐</td><td class="center">☐</td></tr>
+      <tr><td>4. 我願意在這週內實際把這份感謝傳遞出去。</td><td class="center">☐</td><td class="center">☐</td><td class="center">☐</td><td class="center">☐</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國小生命教育互動遊戲盒（低・中・高年級離線投影版）</title>
+<style>
+  :root {
+    --bg: #FFF9F2;
+    --card: #FFFFFF;
+    --text: #2E2A27;
+    --muted: #6E655E;
+    --border: #EADFD2;
+    --primary: #E07A5F;
+    --primary-dark: #C65D41;
+    --secondary: #3D7E80;
+    --accent: #F2B84B;
+    --joy: #F6C945;
+    --anger: #E8655A;
+    --sad: #5A9BD5;
+    --fear: #555966;
+    --calm: #5FB481;
+    --shadow: 0 8px 24px rgba(80, 55, 35, 0.08);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  header {
+    background: linear-gradient(135deg, #FFF0DF 0%, #FFE4CF 55%, #E7F4F1 100%);
+    border-bottom: 2px solid var(--border);
+    padding: 20px 24px 16px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 3vw, 32px);
+    color: #3B2E26;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 20px 8px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .tab-btn {
+    border: 2px solid var(--border);
+    background: #FFFFFF;
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+  .tab-btn:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #FFF;
+    border-color: var(--primary);
+    box-shadow: 0 4px 14px rgba(224, 122, 95, 0.35);
+  }
+  .tab-btn[data-tab="mid"].active { background: var(--secondary); border-color: var(--secondary); box-shadow: 0 4px 14px rgba(61, 126, 128, 0.3); }
+  .tab-btn[data-tab="high"].active { background: #6A5D9E; border-color: #6A5D9E; box-shadow: 0 4px 14px rgba(106, 93, 158, 0.3); }
+  .tab-btn[data-tab="eval"].active { background: #4F7D57; border-color: #4F7D57; box-shadow: 0 4px 14px rgba(79, 125, 87, 0.3); }
+
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px 48px;
+  }
+  .panel { display: none; animation: fadeIn 0.25s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .sub-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    justify-content: center;
+  }
+  .sub-btn {
+    border: 2px solid var(--border);
+    background: #FFF;
+    color: var(--text);
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .sub-btn.active { background: #3B2E26; color: #FFF; border-color: #3B2E26; }
+  .sub-panel { display: none; }
+  .sub-panel.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .card h2 { margin-top: 0; font-size: 22px; }
+  .card h3 { margin-top: 0; font-size: 18px; }
+
+  .btn {
+    border: none;
+    background: var(--primary);
+    color: #FFF;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.15s;
+  }
+  .btn:hover { filter: brightness(0.95); transform: translateY(-1px); }
+  .btn.secondary { background: var(--secondary); }
+  .btn.ghost { background: #F4EDE4; color: var(--text); }
+  .btn.purple { background: #6A5D9E; }
+  .btn.green { background: #4F7D57; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  /* Low grade emotion game */
+  .scenario-box {
+    background: linear-gradient(135deg, #FFF7EC, #FFF);
+    border: 3px dashed #E9C4A3;
+    border-radius: 18px;
+    padding: 26px 20px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .scenario-tag {
+    display: inline-block;
+    background: #FFE2CC;
+    color: #8A4528;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .scenario-text {
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 800;
+    margin: 6px 0;
+  }
+  .emotion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .emo-btn {
+    border: 3px solid transparent;
+    border-radius: 18px;
+    padding: 16px 10px;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.15s;
+    color: #2B241E;
+    position: relative;
+  }
+  .emo-btn:hover { transform: translateY(-3px) scale(1.02); }
+  .emo-btn .face { font-size: 46px; display: block; line-height: 1.1; }
+  .emo-btn .label { font-size: 19px; font-weight: 800; display: block; margin-top: 6px; }
+  .emo-btn .count-badge {
+    position: absolute; top: 8px; right: 10px;
+    background: rgba(255,255,255,0.92); color: #2E2A27;
+    font-weight: 800; font-size: 14px; padding: 2px 9px; border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .emo-joy { background: #FFF0B3; border-color: #EBC13A; }
+  .emo-anger { background: #FFD2CE; border-color: #E26B61; }
+  .emo-sad { background: #CFE5FA; border-color: #5C9CD6; }
+  .emo-fear { background: #E1E3E9; border-color: #6B7080; }
+  .emo-calm { background: #CEF0DC; border-color: #5AB07B; }
+
+  .scaffold-box {
+    background: #F4F9F6;
+    border-left: 6px solid var(--calm);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    font-size: 17px;
+  }
+  .vote-bars { margin-top: 12px; display: grid; gap: 8px; }
+  .vote-row { display: grid; grid-template-columns: 95px 1fr 48px; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+  .bar-track { background: #F1E8DD; height: 18px; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.3s ease; }
+
+  /* Wheel & Breathing */
+  .wheel-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+    align-items: center;
+  }
+  .wheel-wrap { position: relative; width: 300px; height: 300px; margin: 0 auto; }
+  .wheel-pointer {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 28px solid #3B2E26;
+    z-index: 3;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+  }
+  #magicWheel {
+    width: 100%; height: 100%; border-radius: 50%;
+    transition: transform 3.4s cubic-bezier(0.17, 0.89, 0.24, 1);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+  }
+  .breath-circle-wrap { text-align: center; padding: 14px; background: #F1FAF5; border-radius: 18px; border: 2px solid #CDE8D7; }
+  .breath-circle {
+    width: 136px; height: 136px; border-radius: 50%;
+    background: radial-gradient(circle, #A9E8C2 0%, #5FB481 100%);
+    margin: 18px auto;
+    display: flex; align-items: center; justify-content: center;
+    color: #FFF; font-weight: 800; font-size: 18px;
+    transition: transform 4s ease-in-out;
+    box-shadow: 0 8px 20px rgba(95,180,129,0.35);
+  }
+  .breath-circle.inhale { transform: scale(1.26); }
+  .breath-circle.exhale { transform: scale(0.86); }
+
+  /* Mid grade: Needs vs Wants */
+  .sort-item-card {
+    background: linear-gradient(135deg, #EEF9F8, #FFFFFF);
+    border: 3px solid #A8D4D1;
+    border-radius: 18px;
+    padding: 28px 20px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .sort-item-card .emoji { font-size: 56px; }
+  .sort-item-card .name { font-size: 26px; font-weight: 800; margin: 6px 0; }
+  .sort-bins {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .bin {
+    background: #FAF5EF;
+    border: 2px dashed #CFC3B6;
+    border-radius: 16px;
+    padding: 14px;
+    min-height: 120px;
+  }
+  .bin h4 { margin: 0 0 8px; font-size: 16px; }
+  .chip {
+    display: inline-block; background: #FFF; border: 1.5px solid #D9CFC4;
+    padding: 4px 10px; border-radius: 999px; font-size: 14px; margin: 3px; font-weight: 700;
+  }
+
+  /* Mid grade: Empathy scenarios */
+  .emp-options { display: grid; gap: 10px; margin: 14px 0; }
+  .emp-opt {
+    text-align: left; width: 100%;
+    padding: 14px 16px; border-radius: 14px;
+    border: 2px solid var(--border); background: #FFF;
+    font-size: 16px; font-family: inherit; cursor: pointer;
+    transition: 0.15s; color: var(--text);
+  }
+  .emp-opt:hover { border-color: var(--secondary); background: #F4FBFB; }
+  .emp-opt.selected-good { border-color: #4F9D69; background: #ECF8F0; }
+  .emp-opt.selected-mid { border-color: #D9A43B; background: #FFF8E6; }
+  .emp-opt.selected-bad { border-color: #D9695F; background: #FFEFED; }
+  .feedback-box {
+    border-radius: 14px; padding: 14px 18px; margin-top: 12px;
+    font-size: 16px; background: #F6F1EB; border-left: 5px solid var(--secondary);
+  }
+
+  /* High grade: Life backpack */
+  .stage-banner {
+    background: linear-gradient(135deg, #F0ECFA, #E6F0FA);
+    border: 2px solid #C9BDE6;
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .bag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .bag-item {
+    border: 2.5px solid var(--border);
+    background: #FFF;
+    border-radius: 16px;
+    padding: 14px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.15s;
+    position: relative;
+    user-select: none;
+  }
+  .bag-item:hover { transform: translateY(-2px); border-color: #8A7CC4; }
+  .bag-item .icon { font-size: 32px; display: block; margin-bottom: 4px; }
+  .bag-item .title { font-size: 16px; font-weight: 800; display: block; }
+  .bag-item .cat { font-size: 12px; color: var(--muted); }
+  .bag-item.selected { border-color: #6A5D9E; background: #F2EEFC; box-shadow: 0 4px 12px rgba(106,93,158,0.2); }
+  .bag-item.dropped { opacity: 0.35; background: #EFECE9; border-style: dashed; text-decoration: line-through; }
+  .bag-item.kept-final { border-color: #D9A026; background: linear-gradient(135deg, #FFF7D6, #FFFDF2); box-shadow: 0 6px 18px rgba(217,160,38,0.28); }
+  .custom-add { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .custom-add input, .custom-add select, .text-input {
+    padding: 8px 12px; border: 2px solid var(--border); border-radius: 10px;
+    font-size: 15px; font-family: inherit;
+  }
+
+  /* High grade: Auction */
+  .auction-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 820px) { .auction-layout { grid-template-columns: 1fr; } }
+  .auction-item-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 10px 12px; border: 2px solid var(--border); border-radius: 12px;
+    margin-bottom: 8px; background: #FFF;
+  }
+  .auction-item-row.sold { background: #F5F2EE; color: #7C736B; }
+  .team-card {
+    background: #F9F5FF; border: 2px solid #D9CEF0; border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 10px;
+  }
+  .money { font-size: 20px; font-weight: 900; color: #5B4A96; }
+
+  /* Evaluation table */
+  table.eval-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+  table.eval-table th, table.eval-table td {
+    border: 1.5px solid var(--border); padding: 8px 6px; text-align: center;
+  }
+  table.eval-table th { background: #EEF5EF; font-weight: 800; }
+  table.eval-table td.name-cell { text-align: left; }
+  .lvl-btn {
+    border: 1.5px solid #CCC; background: #FFF; border-radius: 8px;
+    padding: 3px 8px; cursor: pointer; font-weight: 700; font-size: 13px; margin: 1px;
+    font-family: inherit;
+  }
+  .lvl-btn.on-good { background: #5FB481; color: #FFF; border-color: #4B986A; }
+  .lvl-btn.on-mid { background: #F2B84B; color: #2E2417; border-color: #D49C32; }
+  .lvl-btn.on-need { background: #E8655A; color: #FFF; border-color: #CE4E43; }
+
+  .pill-note {
+    display: inline-block; background: #FFF2CC; color: #6E5200;
+    padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  }
+  .summary-stat {
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0;
+  }
+  .stat-box {
+    background: #F4F9F5; border: 1.5px solid #CDE0D0; border-radius: 12px;
+    padding: 10px 14px; font-weight: 700; min-width: 140px; text-align: center;
+  }
+
+  @media print {
+    header, nav.tabs, .no-print, .sub-nav { display: none !important; }
+    .panel { display: none !important; }
+    #panel-eval { display: block !important; }
+    body { background: #FFF; }
+    .card { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌱 國小生命教育互動遊戲盒</h1>
+  <p>低・中・高年級離線投影版 ｜ 把抽象的生命教育變成「玩得到、感覺得到」的體驗與檢核</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="low">🐣 低年級｜情緒魔法屋</button>
+  <button class="tab-btn" data-tab="mid">🧩 中年級｜同理與破關站</button>
+  <button class="tab-btn" data-tab="high">🎒 高年級｜生命背包與拍賣會</button>
+  <button class="tab-btn" data-tab="eval">✅ 教師評量檢核小幫手</button>
+</nav>
+
+<main>
+  <!-- ==================== 低年級 ==================== -->
+  <section id="panel-low" class="panel active">
+    <div class="sub-nav">
+      <button class="sub-btn active" data-sub="low-emo">🎭 遊戲一：情緒怪獸大變身</button>
+      <button class="sub-btn" data-sub="low-wheel">🎡 遊戲二：魔法安撫轉盤 & 深呼吸</button>
+    </div>
+
+    <div id="low-emo" class="sub-panel active">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+          <span class="pill-note">對應課綱：生E2、生E3、生E7</span>
+          <span id="lowScenarioIdx" style="font-weight:700; color:var(--muted);">第 1 / 8 題</span>
+        </div>
+
+        <div class="scenario-box">
+          <div class="scenario-tag">生活情境卡</div>
+          <div class="scenario-text" id="lowScenarioText">載入中…</div>
+          <div style="color:var(--muted); font-size:15px;">請小朋友舉起你的「情緒臉譜卡」，也可以點下面按鈕幫全班投票統計！</div>
+        </div>
+
+        <div class="emotion-grid" id="lowEmoGrid"></div>
+
+        <div class="vote-bars" id="lowVoteBars"></div>
+
+        <div class="scaffold-box" id="lowScaffold">
+          <strong>💬 說話小幫手（句型鷹架）：</strong>
+          <span id="lowScaffoldText">點選一個情緒，就會出現可以跟著唸的句子喔！</span>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; justify-content:space-between;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn ghost" onclick="lowPrev()">⬅ 上一題</button>
+            <button class="btn" onclick="lowNext()">下一題 ➡</button>
+            <button class="btn ghost" onclick="lowResetVotes()">🔄 清除本題投票</button>
+          </div>
+          <span style="color:var(--muted); font-size:14px; align-self:center;">💡 提示：多請舉<strong>不同顏色</strong>的小朋友分享，帶出「每個人感覺都可以不一樣！」</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="low-wheel" class="sub-panel">
+      <div class="card">
+        <h2>🎡 情緒魔法安撫轉盤 & 氣球深呼吸</h2>
+        <div class="wheel-layout">
+          <div style="text-align:center;">
+            <div class="wheel-wrap">
+              <div class="wheel-pointer"></div>
+              <svg id="magicWheel" viewBox="0 0 300 300"></svg>
+            </div>
+            <div style="margin-top:16px;">
+              <button class="btn" id="spinBtn" onclick="spinWheel()">✨ 轉動魔法轉盤！</button>
+            </div>
+            <div id="wheelResult" class="scaffold-box" style="text-align:left; margin-top:14px;">
+              按下按鈕，抽一個今天要一起試試看的「冷靜魔法」吧！
+            </div>
+          </div>
+
+          <div class="breath-circle-wrap">
+            <h3>🫧 氣球深呼吸小幫手（4秒吸・4秒吐）</h3>
+            <p style="font-size:14px; color:var(--muted); margin:0;">吸氣像聞香香的花，吐氣像輕輕吹熄生日蠟燭。</p>
+            <div class="breath-circle" id="breathCircle">準備好了</div>
+            <div style="font-weight:800; font-size:18px; margin-bottom:10px;" id="breathText">按下方按鈕一起呼吸 3 次</div>
+            <button class="btn secondary" id="breathBtn" onclick="startBreathing()">▶ 開始呼吸練習</button>
+            <button class="btn ghost" onclick="stopBreathing()">停止</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 中年級 ==================== -->
+  <section id="panel-mid" class="panel">
+    <div class="sub-nav">
+      <button class="sub-btn active" data-sub="mid-sort">⚖️ 遊戲一：想要 vs. 需要分類挑戰</button>
+      <button class="sub-btn" data-sub="mid-emp">💛 遊戲二：同理換句話說挑戰</button>
+    </div>
+
+    <div id="mid-sort" class="sub-panel active">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+          <span class="pill-note">對應課綱：生E5、生E6（分辨需要／想要與幸福）</span>
+          <span id="sortProgress" style="font-weight:700; color:var(--muted);">剩餘 12 張</span>
+        </div>
+
+        <div id="sortActiveArea">
+          <div class="sort-item-card">
+            <div class="emoji" id="sortEmoji">💧</div>
+            <div class="name" id="sortName">乾淨的白開水</div>
+            <div style="color:var(--muted); font-size:15px;">先讓全班討論：少了它，會不會影響安全或健康呢？</div>
+          </div>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn green" onclick="classifyItem('need')">✅ 這是「需要」（健康／安全／心靈必需）</button>
+            <button class="btn" onclick="classifyItem('gray')">🤔 這是「灰色地帶」（看情況／值得討論）</button>
+            <button class="btn secondary" onclick="classifyItem('want')">✨ 這是「想要」（有了更開心）</button>
+          </div>
+        </div>
+
+        <div id="sortFeedback" class="feedback-box" style="display:none;"></div>
+
+        <div class="sort-bins">
+          <div class="bin" style="border-color:#74B88E; background:#F3FBF6;">
+            <h4>✅ 需要（少了會很辛苦）</h4>
+            <div id="binNeed"></div>
+          </div>
+          <div class="bin" style="border-color:#D8B45B; background:#FFFBF0;">
+            <h4>🤔 灰色地帶（班級討論區）</h4>
+            <div id="binGray"></div>
+          </div>
+          <div class="bin" style="border-color:#68A8AB; background:#F2FAFA;">
+            <h4>✨ 想要（有了很開心）</h4>
+            <div id="binWant"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; text-align:right;">
+          <button class="btn ghost" onclick="resetSortGame()">🔄 重新開始分類</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mid-emp" class="sub-panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+          <span class="pill-note">對應課綱：生E1、生E7（換位思考與同理支持）</span>
+          <span id="empProgress" style="font-weight:700; color:var(--muted);">第 1 / 6 題</span>
+        </div>
+
+        <div class="scenario-box" style="border-color:#98C9C6; background:linear-gradient(135deg,#F0FAFA,#FFF);">
+          <div class="scenario-tag" style="background:#D9F0EF; color:#235E60;">同理救援情境卡</div>
+          <div class="scenario-text" id="empScenario">載入中…</div>
+          <div style="color:var(--muted); font-size:15px;">點選每一句話，看看對方「心裡聽起來」有什麼感覺！</div>
+        </div>
+
+        <div class="emp-options" id="empOptions"></div>
+        <div id="empFeedback" class="feedback-box" style="display:none;"></div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <button class="btn ghost" onclick="empPrev()">⬅ 上一題</button>
+          <button class="btn secondary" onclick="empNext()">下一題 ➡</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 高年級 ==================== -->
+  <section id="panel-high" class="panel">
+    <div class="sub-nav">
+      <button class="sub-btn active" data-sub="high-bag">🎒 體驗一：生命背包（9 → 6 → 3 寶物）</button>
+      <button class="sub-btn" data-sub="high-auction">🔨 體驗二：人生拍賣會記帳看板</button>
+    </div>
+
+    <div id="high-bag" class="sub-panel active">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+          <span class="pill-note">對應課綱：生E4、生E5、生E6、生E7</span>
+          <button class="btn ghost" onclick="resetBag()">🔄 重新開始旅行</button>
+        </div>
+
+        <div class="stage-banner" id="bagBanner">
+          <div>
+            <strong id="bagStageTitle" style="font-size:19px;">階段一：裝進你的生命背包（請選 9 樣）</strong>
+            <div id="bagStageDesc" style="font-size:14px; color:var(--muted);">假設你要踏上一趟不能回頭的長途旅行，先挑選 9 樣對你最重要的人、事、物放進背包。</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="bagCounter" style="font-size:20px; font-weight:900; color:#5B4A96;">0 / 9</span>
+            <button class="btn purple" id="bagNextBtn" onclick="advanceBagStage()" disabled>下一步 ➡</button>
+          </div>
+        </div>
+
+        <div class="custom-add" id="customAddRow">
+          <input type="text" id="customItemName" placeholder="也可以自己新增寶物（例如：阿嬤的滷肉飯）" style="flex:1; min-width:220px;">
+          <select id="customItemCat">
+            <option value="愛與關係">❤️ 愛與關係</option>
+            <option value="夢想經歷">🚀 夢想經歷</option>
+            <option value="身心特質">✨ 身心與物品</option>
+          </select>
+          <button class="btn secondary" onclick="addCustomBagItem()">＋ 加入候選</button>
+        </div>
+
+        <div class="bag-grid" id="bagGrid"></div>
+
+        <div id="bagFinalSummary" class="card" style="display:none; background:linear-gradient(135deg,#FFFBEB,#F5F1FD); border-color:#E5C96E;">
+          <h3>🌟 溫柔儀式：你的最後三樣生命寶物</h3>
+          <p id="bagFinalLine" style="font-size:16px;"></p>
+          <div class="scaffold-box" style="background:#FFF; border-left-color:#6A5D9E;">
+            <strong>💬 沉澱與反思：</strong>
+            <ul style="margin:6px 0 0; padding-left:20px;">
+              <li>剛剛按下「放下」的那一刻，你心裡是什麼感覺？</li>
+              <li>留到最後的這 3 樣寶物，跟你「平常每天花最多時間的事情」一樣嗎？</li>
+              <li><strong>別忘了：這只是一個練習！</strong>剛剛暫時放下的寶物，此刻在真實生活裡都還在你身邊——現在就是最值得珍惜的時刻。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="high-auction" class="sub-panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px;">
+          <span class="pill-note">每組預設 100 萬元人生資產（投影拍賣用）</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn secondary" onclick="addAuctionTeam()">＋ 新增組別</button>
+            <button class="btn ghost" onclick="resetAuction()">🔄 重置拍賣會</button>
+          </div>
+        </div>
+
+        <div class="auction-layout">
+          <div>
+            <h3>🎁 人生拍賣商品清單（底價 10 萬）</h3>
+            <div id="auctionItems"></div>
+          </div>
+          <div>
+            <h3>👥 各組剩餘資產與得標紀錄</h3>
+            <div id="auctionTeams"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 教師評量檢核小幫手 ==================== -->
+  <section id="panel-eval" class="panel">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+        <div>
+          <h2 style="margin:0;">✅ 教師即時評量檢核小幫手</h2>
+          <p style="margin:4px 0 0; color:var(--muted); font-size:14px;">資料會自動儲存在這台電腦的瀏覽器裡（離線不遺失），也可一鍵匯出 Excel/CSV 或列印！</p>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn green" onclick="exportEvalCSV()">📥 匯出 CSV（Excel 可開）</button>
+          <button class="btn ghost" onclick="window.print()">🖨️ 列印</button>
+        </div>
+      </div>
+
+      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px;">
+        <label style="font-weight:700;">選擇年段：</label>
+        <select id="evalGrade" class="text-input" onchange="switchEvalGrade()">
+          <option value="low">低年級（情緒覺察・表達・差異・調節）</option>
+          <option value="mid">中年級（挫折覺察・同理行動・換位語言・合作討論）</option>
+          <option value="high">高年級（投入思考・理性表達・尊重傾聽・感恩行動）</option>
+        </select>
+        <input id="newStudentName" class="text-input" placeholder="輸入座號或姓名新增（如：09 王小明）">
+        <button class="btn secondary" onclick="addEvalStudent()">＋ 新增學生</button>
+      </div>
+
+      <div class="summary-stat" id="evalStats"></div>
+
+      <div style="overflow-x:auto;">
+        <table class="eval-table" id="evalTable"></table>
+      </div>
+      <div class="no-print" style="margin-top:10px; text-align:right;">
+        <button class="btn ghost" onclick="clearEvalGrade()">🗑️ 清空本年段紀錄</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ========== 通用分頁切換 ==========
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+document.querySelectorAll('.sub-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nav = btn.parentElement;
+    const panel = nav.parentElement;
+    nav.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+    panel.querySelectorAll('.sub-panel').forEach(sp => sp.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.sub).classList.add('active');
+  });
+});
+
+// ========== 低年級：情緒怪獸大變身 ==========
+const lowEmotions = [
+  { key: 'joy', label: '快樂黃', face: '😄', cls: 'emo-joy', color: '#EBC13A', body: '嘴角想上揚、輕飄飄想跳起來' },
+  { key: 'anger', label: '生氣紅', face: '😠', cls: 'emo-anger', color: '#E26B61', body: '臉熱熱、拳頭握緊、心跳變快' },
+  { key: 'sad', label: '難過藍', face: '😢', cls: 'emo-sad', color: '#5C9CD6', body: '眼睛酸酸、沒力氣、想躲起來' },
+  { key: 'fear', label: '害怕黑', face: '😨', cls: 'emo-fear', color: '#6B7080', body: '肚子怪怪、發抖、想找大人' },
+  { key: 'calm', label: '平靜綠', face: '😌', cls: 'emo-calm', color: '#5AB07B', body: '呼吸順順、身體軟軟、很安心' }
+];
+
+const lowScenarios = [
+  '排隊玩溜滑梯的時候，有人突然插到你前面。',
+  '你不小心弄丟了最喜歡的橡皮擦，找都找不到。',
+  '好朋友在下課時主動分你一顆他最喜歡的糖果。',
+  '老師說：「明天早上全班要去健康中心打預防針！」',
+  '你練習了很久的跳繩，終於成功連續跳 10 下！',
+  '要上台自我介紹時，突然忘記下一句要說什麼。',
+  '回家後跟家人安靜地一起看繪本、聽故事。',
+  '你畫了一張很棒的畫，結果同學不小心把水打翻弄濕了。'
+];
+
+let lowIdx = 0;
+let lowVotes = lowScenarios.map(() => ({ joy: 0, anger: 0, sad: 0, fear: 0, calm: 0 }));
+
+function renderLowScenario() {
+  document.getElementById('lowScenarioIdx').textContent = `第 ${lowIdx + 1} / ${lowScenarios.length} 題`;
+  document.getElementById('lowScenarioText').textContent = lowScenarios[lowIdx];
+  const grid = document.getElementById('lowEmoGrid');
+  grid.innerHTML = '';
+  lowEmotions.forEach(e => {
+    const v = lowVotes[lowIdx][e.key];
+    const btn = document.createElement('button');
+    btn.className = `emo-btn ${e.cls}`;
+    btn.innerHTML = `<span class="count-badge">${v} 票</span><span class="face">${e.face}</span><span class="label">${e.label}</span>`;
+    btn.onclick = () => {
+      lowVotes[lowIdx][e.key]++;
+      document.getElementById('lowScaffoldText').innerHTML =
+        `「我因為<strong>${lowScenarios[lowIdx].replace(/。$/,'')}</strong>，覺得<strong>${e.label}</strong>，我的身體感覺<strong>${e.body}</strong>。」`;
+      renderLowScenario();
+    };
+    grid.appendChild(btn);
+  });
+
+  const bars = document.getElementById('lowVoteBars');
+  const total = Object.values(lowVotes[lowIdx]).reduce((a, b) => a + b, 0);
+  bars.innerHTML = '';
+  if (total > 0) {
+    lowEmotions.forEach(e => {
+      const v = lowVotes[lowIdx][e.key];
+      const pct = Math.round((v / total) * 100);
+      bars.innerHTML += `
+        <div class="vote-row">
+          <span>${e.face} ${e.label}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${e.color};"></div></div>
+          <span>${v} 人</span>
+        </div>`;
+    });
+  }
+}
+function lowNext() { lowIdx = (lowIdx + 1) % lowScenarios.length; renderLowScenario(); }
+function lowPrev() { lowIdx = (lowIdx - 1 + lowScenarios.length) % lowScenarios.length; renderLowScenario(); }
+function lowResetVotes() { lowVotes[lowIdx] = { joy: 0, anger: 0, sad: 0, fear: 0, calm: 0 }; renderLowScenario(); }
+renderLowScenario();
+
+// ========== 低年級：魔法安撫轉盤 ==========
+const wheelItems = [
+  { label: '氣球深呼吸', color: '#F9D670', tip: '吸氣聞花香（4秒）→ 吐氣吹蠟燭（4秒），連做 3 次！' },
+  { label: '烏龜數到十', color: '#A5D8B6', tip: '雙手抱胸縮起來，像小烏龜一樣慢慢從 1 數到 10。' },
+  { label: '喝口魔法水', color: '#9FD0F2', tip: '喝一小口水，想像涼涼的水把肚子裡的火澆熄。' },
+  { label: '給自己抱抱', color: '#F9B7B2', tip: '雙手交叉拍拍肩膀、抱抱自己說：「我現在需要休息一下。」' },
+  { label: '畫出怪獸', color: '#CBBCEE', tip: '拿筆把生氣或難過怪獸畫在紙上，然後把它關起來！' },
+  { label: '找大人幫忙', color: '#F7C59F', tip: '練習說：「老師／爸媽，我現在覺得＿＿＿，可以陪我一下嗎？」' }
+];
+let wheelDeg = 0;
+
+function drawWheel() {
+  const svg = document.getElementById('magicWheel');
+  const cx = 150, cy = 150, r = 144;
+  const step = (2 * Math.PI) / wheelItems.length;
+  let html = '';
+  wheelItems.forEach((item, i) => {
+    const start = i * step - Math.PI / 2;
+    const end = start + step;
+    const x1 = cx + r * Math.cos(start);
+    const y1 = cy + r * Math.sin(start);
+    const x2 = cx + r * Math.cos(end);
+    const y2 = cy + r * Math.sin(end);
+    const mid = start + step / 2;
+    const tx = cx + 88 * Math.cos(mid);
+    const ty = cy + 88 * Math.sin(mid);
+    const deg = (mid * 180) / Math.PI + 90;
+    html += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} Z" fill="${item.color}" stroke="#FFFFFF" stroke-width="3"/>`;
+    html += `<text x="${tx}" y="${ty}" font-size="14" font-weight="800" fill="#2E2A27" text-anchor="middle" dominant-baseline="middle" transform="rotate(${deg} ${tx} ${ty})">${item.label}</text>`;
+  });
+  html += `<circle cx="150" cy="150" r="22" fill="#FFFFFF" stroke="#E0CBB8" stroke-width="3"/>`;
+  html += `<text x="150" y="151" font-size="18" text-anchor="middle" dominant-baseline="middle">✨</text>`;
+  svg.innerHTML = html;
+}
+function spinWheel() {
+  const btn = document.getElementById('spinBtn');
+  btn.disabled = true;
+  const extra = 1440 + Math.floor(Math.random() * 360);
+  wheelDeg += extra;
+  document.getElementById('magicWheel').style.transform = `rotate(${wheelDeg}deg)`;
+  setTimeout(() => {
+    const normalized = (360 - (wheelDeg % 360)) % 360;
+    const idx = Math.floor(normalized / (360 / wheelItems.length));
+    const chosen = wheelItems[idx];
+    document.getElementById('wheelResult').innerHTML =
+      `🎉 轉到了：<strong>${chosen.label}</strong><br>${chosen.tip}`;
+    btn.disabled = false;
+  }, 3450);
+}
+drawWheel();
+
+// 呼吸動畫
+let breathTimer = null;
+function startBreathing() {
+  stopBreathing();
+  const circle = document.getElementById('breathCircle');
+  const txt = document.getElementById('breathText');
+  let cycle = 0;
+  function runStep() {
+    if (cycle >= 3) {
+      circle.className = 'breath-circle';
+      circle.textContent = '做得好！';
+      txt.textContent = '身體是不是變得比較輕鬆舒服了呢？🌿';
+      return;
+    }
+    cycle++;
+    circle.className = 'breath-circle inhale';
+    circle.textContent = '吸氣…';
+    txt.textContent = `第 ${cycle} / 3 次：吸氣聞花香（4 秒）`;
+    breathTimer = setTimeout(() => {
+      circle.className = 'breath-circle exhale';
+      circle.textContent = '吐氣…';
+      txt.textContent = `第 ${cycle} / 3 次：吐氣吹蠟燭（4 秒）`;
+      breathTimer = setTimeout(runStep, 4200);
+    }, 4200);
+  }
+  runStep();
+}
+function stopBreathing() {
+  if (breathTimer) clearTimeout(breathTimer);
+  breathTimer = null;
+  const circle = document.getElementById('breathCircle');
+  circle.className = 'breath-circle';
+  circle.textContent = '準備好了';
+  document.getElementById('breathText').textContent = '按下方按鈕一起呼吸 3 次';
+}
+
+// ========== 中年級：想要 vs 需要 ==========
+const sortItems = [
+  { emoji: '💧', name: '乾淨的白開水', suggest: 'need', note: '少了乾淨的水，身體會脫水生病，是標準的「需要」！' },
+  { emoji: '🎮', name: '最新款手機遊戲', suggest: 'want', note: '玩遊戲會開心一下下，但少了它依然能健康長大，屬於「想要」。' },
+  { emoji: '🏠', name: '安全遮風避雨的家', suggest: 'need', note: '安全的住所能保護生命與安心感，是最重要的「需要」。' },
+  { emoji: '🧸', name: '限量版公仔玩具', suggest: 'want', note: '很可愛讓人好想要，但沒有它也不會影響生活安全喔！' },
+  { emoji: '🏥', name: '生病時能看醫生', suggest: 'need', note: '照顧生病的身體、維持健康，是基本且重要的「需要」。' },
+  { emoji: '👟', name: '每天換新顏色的球鞋', suggest: 'want', note: '有一雙合腳耐穿的鞋是「需要」，但「每天換新顏色」就是「想要」囉！' },
+  { emoji: '🍱', name: '營養的三餐', suggest: 'need', note: '長大與學習都需要足夠營養，這是標準的「需要」。' },
+  { emoji: '🤗', name: '家人的關愛與擁抱', suggest: 'need', note: '除了身體，我們的「心靈」也需要被愛與安全感，這是長久幸福的來源！' },
+  { emoji: '🎒', name: '貴貴的名牌書包', suggest: 'want', note: '裝書的書包是「需要」，但一定要「名牌」通常是同儕比較下的「想要」。' },
+  { emoji: '😴', name: '充足的睡眠', suggest: 'need', note: '睡不夠會沒精神、容易生氣，也是身體跟情緒都「需要」的！' },
+  { emoji: '💵', name: '花不完的零用錢', suggest: 'want', note: '合理的零用錢能練習理財，但「花不完」往往是慾望，快樂不代表幸福喔！' },
+  { emoji: '🤝', name: '可以說話的好朋友', suggest: 'gray', note: '值得全班討論！雖然少了朋友身體不會餓肚子，但有人理解陪伴是「心靈的重要需要」呢！' }
+];
+let sortIdx = 0;
+
+function renderSortGame() {
+  const remain = sortItems.length - sortIdx;
+  document.getElementById('sortProgress').textContent = remain > 0 ? `剩餘 ${remain} 張` : '全部分類完成！🎉';
+  if (remain > 0) {
+    document.getElementById('sortActiveArea').style.display = 'block';
+    document.getElementById('sortEmoji').textContent = sortItems[sortIdx].emoji;
+    document.getElementById('sortName').textContent = sortItems[sortIdx].name;
+  } else {
+    document.getElementById('sortActiveArea').style.display = 'none';
+  }
+}
+function classifyItem(bin) {
+  const item = sortItems[sortIdx];
+  const binId = bin === 'need' ? 'binNeed' : bin === 'gray' ? 'binGray' : 'binWant';
+  document.getElementById(binId).innerHTML += `<span class="chip">${item.emoji} ${item.name}</span>`;
+  const fb = document.getElementById('sortFeedback');
+  fb.style.display = 'block';
+  fb.innerHTML = `<strong>${item.emoji} ${item.name}｜小提示：</strong>${item.note}<br><span style="color:var(--muted); font-size:14px;">（若大家的想法不同，歡迎請一位同學說說他的理由喔！）</span>`;
+  sortIdx++;
+  renderSortGame();
+}
+function resetSortGame() {
+  sortIdx = 0;
+  ['binNeed', 'binGray', 'binWant'].forEach(id => document.getElementById(id).innerHTML = '');
+  document.getElementById('sortFeedback').style.display = 'none';
+  renderSortGame();
+}
+renderSortGame();
+
+// ========== 中年級：同理換句話說 ==========
+const empScenarios = [
+  {
+    q: '好朋友期中考退步很多，趴在桌上偷偷哭。你會說什麼？',
+    options: [
+      { text: '「這那麼簡單你也會錯喔？下次多寫一點啦！」', level: 'bad', hear: '對方聽了心裡想：「連你也覺得我很笨嗎…我更想哭了。」' },
+      { text: '「不要哭啦，考試又沒什麼好哭的。」', level: 'mid', hear: '對方聽了心裡想：「我知道你叫我別哭，可是我就是好難過…」' },
+      { text: '「我知道你很努力了，現在一定很難過。我可以陪你坐一下，或一起看錯在哪裡。」', level: 'good', hear: '對方聽了心裡想：「謝謝你有懂我的難過，我沒有那麼孤單了！」' }
+    ]
+  },
+  {
+    q: '大隊接力比賽時，班上有一位同學不小心掉棒，最後輸掉了比賽。他一直低頭道歉。',
+    options: [
+      { text: '「都是你掉棒，我們本來會贏的！」', level: 'bad', hear: '對方心裡充滿自責：「我也不想掉棒啊，以後我不敢跑了…」' },
+      { text: '「算了啦，反正只是一場比賽。」', level: 'mid', hear: '雖然沒有罵他，但對方還是有點害怕大家偷偷生他的氣。' },
+      { text: '「沒關係，掉棒也不是你願意的！我們有一起跑完，下次再一起加油！」', level: 'good', hear: '對方抬起頭鬆了口氣：「謝謝大家沒有怪我，我下次會更勇敢！」' }
+    ]
+  },
+  {
+    q: '班上新轉來的同學下課都一個人坐在位子上畫畫，看起來很緊張。',
+    options: [
+      { text: '「欸，你怎麼都不跟我們講話？好怪喔！」', level: 'bad', hear: '對方聽了更縮起來：「原來大家覺得我很奇怪…」' },
+      { text: '（裝作沒看到，繼續跟原本的朋友玩）', level: 'mid', hear: '沒有傷害他，但也沒有讓他感受到班上的溫暖。' },
+      { text: '「你畫得好好看！我們要去玩桌遊，你要不要一起來？先看我們玩也可以喔！」', level: 'good', hear: '對方笑了：「有人主動跟我說話，這個新班級好溫暖！」' }
+    ]
+  },
+  {
+    q: '你正在講一件很開心的事，但朋友突然打斷你說：「我上次去的地方比你的更好玩！」',
+    options: [
+      { text: '「你很愛炫耀耶，不跟你講了！」', level: 'bad', hear: '兩人開始吵架，忘記原本都是想分享開心的事。' },
+      { text: '「喔，是喔。」（轉身默默不說話）', level: 'mid', hear: '雖然沒吵架，但心裡的委屈沒有被說出來。' },
+      { text: '「我也很想聽你的，可是我還沒講完，讓我先說完再換你分享好嗎？」', level: 'good', hear: '用「溫柔但堅定」說出需求，既尊重自己也尊重朋友！' }
+    ]
+  },
+  {
+    q: '同學不小心打翻午餐湯，弄濕了你的桌面和聯絡簿。',
+    options: [
+      { text: '「你怎麼這麼不小心！眼睛長在哪裡啊！」', level: 'bad', hear: '對方已經很慌張了，被吼完更害怕到腦袋一片空白。' },
+      { text: '「好煩喔…算了你自己擦。」', level: 'mid', hear: '能理解你的不高興，但兩個人可以一起更快解決。' },
+      { text: '「哎呀！你先看看有沒有燙到？衛生紙在這裡，我們一起把聯絡簿擦乾吧。」', level: 'good', hear: '對方超感動：「原本以為會被罵死，你先關心我有沒有受傷！」' }
+    ]
+  },
+  {
+    q: '弟弟／妹妹寫功課卡關一直擦破紙，氣到把橡皮擦丟在地上。',
+    options: [
+      { text: '「你幹嘛亂發脾氣！這麼簡單還生氣！」', level: 'bad', hear: '他覺得沒有人懂他有多挫折，反而更想大哭。' },
+      { text: '「我直接幫你寫掉好了。」', level: 'mid', hear: '雖然很快解決，但其實他沒有機會學會自己破關。' },
+      { text: '「這題真的讓人好卡關對不對？我們先深呼吸 3 下，我再陪你一起看題目。」', level: 'good', hear: '先同理挫折情緒，再陪他一起破關！' }
+    ]
+  }
+];
+let empIdx = 0;
+
+function renderEmp() {
+  const s = empScenarios[empIdx];
+  document.getElementById('empProgress').textContent = `第 ${empIdx + 1} / ${empScenarios.length} 題`;
+  document.getElementById('empScenario').textContent = s.q;
+  document.getElementById('empFeedback').style.display = 'none';
+  const box = document.getElementById('empOptions');
+  box.innerHTML = '';
+  s.options.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'emp-opt';
+    b.textContent = `${['A', 'B', 'C'][i]}. ${o.text}`;
+    b.onclick = () => {
+      box.querySelectorAll('.emp-opt').forEach(el => el.classList.remove('selected-good', 'selected-mid', 'selected-bad'));
+      b.classList.add(o.level === 'good' ? 'selected-good' : o.level === 'mid' ? 'selected-mid' : 'selected-bad');
+      const tag = o.level === 'good' ? '💛 同理魔法句' : o.level === 'mid' ? '🤔 還可以再溫暖一點' : '💥 地雷句（會讓對方更受傷）';
+      const fb = document.getElementById('empFeedback');
+      fb.style.display = 'block';
+      fb.innerHTML = `<strong>${tag}</strong><br>對方心裡的聲音：${o.hear}`;
+    };
+    box.appendChild(b);
+  });
+}
+function empNext() { empIdx = (empIdx + 1) % empScenarios.length; renderEmp(); }
+function empPrev() { empIdx = (empIdx - 1 + empScenarios.length) % empScenarios.length; renderEmp(); }
+renderEmp();
+
+// ========== 高年級：生命背包 ==========
+const defaultBagItems = [
+  { id: 1, icon: '👨‍👩‍👧‍👦', title: '家人的陪伴', cat: '愛與關係' },
+  { id: 2, icon: '💪', title: '健康的身體', cat: '身心特質' },
+  { id: 3, icon: '🤝', title: '真心的好朋友', cat: '愛與關係' },
+  { id: 4, icon: '🐾', title: '心愛的寵物', cat: '愛與關係' },
+  { id: 5, icon: '🕊️', title: '自由與休息時間', cat: '身心特質' },
+  { id: 6, icon: '🌍', title: '實現一個夢想', cat: '夢想經歷' },
+  { id: 7, icon: '💰', title: '賺很多錢', cat: '身心特質' },
+  { id: 8, icon: '🏆', title: '考試永遠第一', cat: '夢想經歷' },
+  { id: 9, icon: '📱', title: '手機與遊戲機', cat: '身心特質' },
+  { id: 10, icon: '📸', title: '美好的回憶', cat: '夢想經歷' },
+  { id: 11, icon: '💖', title: '幫助別人的快樂', cat: '愛與關係' },
+  { id: 12, icon: '😌', title: '平靜的好心情', cat: '身心特質' },
+  { id: 13, icon: '🧭', title: '誠實與勇氣', cat: '身心特質' },
+  { id: 14, icon: '🎨', title: '我的興趣與才華', cat: '夢想經歷' }
+];
+let bagItems = [...defaultBagItems];
+let bagStage = 1; // 1: pick 9, 2: drop 3 (keep 6), 3: drop 3 (keep 3), 4: final
+let bagSelected = new Set();
+let bagDropped = new Set();
+
+function renderBag() {
+  const titleEl = document.getElementById('bagStageTitle');
+  const descEl = document.getElementById('bagStageDesc');
+  const counterEl = document.getElementById('bagCounter');
+  const nextBtn = document.getElementById('bagNextBtn');
+  const addRow = document.getElementById('customAddRow');
+  const summary = document.getElementById('bagFinalSummary');
+
+  const activeCount = bagSelected.size;
+  if (bagStage === 1) {
+    titleEl.textContent = '階段一：裝進你的生命背包（請選 9 樣）';
+    descEl.textContent = '假設你要踏上一趟不能回頭的長途旅行，先挑選 9 樣對你最重要的人、事、物放進背包。';
+    counterEl.textContent = `${activeCount} / 9`;
+    nextBtn.disabled = activeCount !== 9;
+    nextBtn.textContent = '出發！遇到第一波考驗 ➡';
+    addRow.style.display = 'flex';
+    summary.style.display = 'none';
+  } else if (bagStage === 2) {
+    titleEl.textContent = '階段二：暴風雨來襲，背包超重！（請點選「放下 3 樣」）';
+    descEl.textContent = '你現在有 9 樣寶物，但路上遇到暴風雨，只能保留 6 樣。請慢慢思考，點選暫時放下的 3 樣。';
+    counterEl.textContent = `保留 ${activeCount} / 6`;
+    nextBtn.disabled = activeCount !== 6;
+    nextBtn.textContent = '繼續前進！面對險峰 ➡';
+    addRow.style.display = 'none';
+    summary.style.display = 'none';
+  } else if (bagStage === 3) {
+    titleEl.textContent = '階段三：翻越險峰，只剩最後空間！（再放下 3 樣）';
+    descEl.textContent = '體力快透支了，你的生命背包最後只能守護 3 樣最珍貴的寶物。慢慢選擇，不急喔。';
+    counterEl.textContent = `保留 ${activeCount} / 3`;
+    nextBtn.disabled = activeCount !== 3;
+    nextBtn.textContent = '揭曉我的最後三樣寶物 🌟';
+    addRow.style.display = 'none';
+    summary.style.display = 'none';
+  } else {
+    titleEl.textContent = '旅程完成：看見你心裡最珍貴的三樣寶物';
+    descEl.textContent = '安靜看看這三張亮起來的卡片，問問自己「為什麼它們留到了最後？」';
+    counterEl.textContent = '完成 ✨';
+    nextBtn.disabled = true;
+    nextBtn.textContent = '已完成';
+    addRow.style.display = 'none';
+    summary.style.display = 'block';
+    const finals = bagItems.filter(x => bagSelected.has(x.id)).map(x => `<strong>${x.icon} ${x.title}</strong>`);
+    document.getElementById('bagFinalLine').innerHTML = `留在你生命背包最後的三樣寶物是：${finals.join('、')}。`;
+  }
+
+  const grid = document.getElementById('bagGrid');
+  grid.innerHTML = '';
+  bagItems.forEach(item => {
+    if (bagStage > 1 && !bagSelected.has(item.id) && !bagDropped.has(item.id)) return;
+    const div = document.createElement('div');
+    let cls = 'bag-item';
+    if (bagDropped.has(item.id)) cls += ' dropped';
+    else if (bagStage === 4 && bagSelected.has(item.id)) cls += ' kept-final';
+    else if (bagSelected.has(item.id)) cls += ' selected';
+    div.className = cls;
+    div.innerHTML = `<span class="icon">${item.icon}</span><span class="title">${item.title}</span><span class="cat">${item.cat}</span>`;
+    div.onclick = () => clickBagItem(item.id);
+    grid.appendChild(div);
+  });
+}
+
+function clickBagItem(id) {
+  if (bagStage === 1) {
+    if (bagSelected.has(id)) bagSelected.delete(id);
+    else if (bagSelected.size < 9) bagSelected.add(id);
+  } else if (bagStage === 2) {
+    if (bagDropped.has(id)) { bagDropped.delete(id); bagSelected.add(id); }
+    else if (bagSelected.has(id) && bagSelected.size > 6) { bagSelected.delete(id); bagDropped.add(id); }
+  } else if (bagStage === 3) {
+    if (bagDropped.has(id) && bagDropped.size > 3) { bagDropped.delete(id); bagSelected.add(id); }
+    else if (bagSelected.has(id) && bagSelected.size > 3) { bagSelected.delete(id); bagDropped.add(id); }
+  }
+  renderBag();
+}
+function advanceBagStage() {
+  if (bagStage === 1 && bagSelected.size === 9) bagStage = 2;
+  else if (bagStage === 2 && bagSelected.size === 6) bagStage = 3;
+  else if (bagStage === 3 && bagSelected.size === 3) bagStage = 4;
+  renderBag();
+}
+function addCustomBagItem() {
+  const input = document.getElementById('customItemName');
+  const name = input.value.trim();
+  if (!name) return;
+  const cat = document.getElementById('customItemCat').value;
+  bagItems.push({ id: Date.now(), icon: '⭐', title: name, cat });
+  input.value = '';
+  renderBag();
+}
+function resetBag() {
+  bagItems = [...defaultBagItems];
+  bagStage = 1;
+  bagSelected.clear();
+  bagDropped.clear();
+  renderBag();
+}
+renderBag();
+
+// ========== 高年級：人生拍賣會記帳看板 ==========
+const defaultAuctionItems = [
+  '永遠健康的身體',
+  '幸福且彼此理解的家人',
+  '3 個真心相伴的好朋友',
+  '無拘無束的自由與休息時間',
+  '永遠第一名／超強考試頭腦',
+  '實現一個你最渴望的夢想',
+  '賺大錢、想要什麼都能買',
+  '每天平靜、沒有焦慮的好心情'
+];
+let auctionTeams = [
+  { id: 1, name: '第 1 組', money: 100, won: [] },
+  { id: 2, name: '第 2 組', money: 100, won: [] },
+  { id: 3, name: '第 3 組', money: 100, won: [] },
+  { id: 4, name: '第 4 組', money: 100, won: [] }
+];
+let auctionState = defaultAuctionItems.map(t => ({ title: t, winnerId: null, price: 0 }));
+
+function renderAuction() {
+  const itemsEl = document.getElementById('auctionItems');
+  itemsEl.innerHTML = '';
+  auctionState.forEach((it, idx) => {
+    const row = document.createElement('div');
+    row.className = 'auction-item-row' + (it.winnerId ? ' sold' : '');
+    if (it.winnerId) {
+      const t = auctionTeams.find(x => x.id === it.winnerId);
+      row.innerHTML = `<span><strong>${idx + 1}. ${it.title}</strong></span><span>✅ ${t ? t.name : ''} 得標（<strong>${it.price} 萬</strong>）</span>`;
+    } else {
+      const opts = auctionTeams.map(t => `<option value="${t.id}">${t.name}（剩${t.money}萬）</option>`).join('');
+      row.innerHTML = `
+        <span style="flex:1;"><strong>${idx + 1}. ${it.title}</strong></span>
+        <select id="aucTeam_${idx}" class="text-input" style="padding:4px 8px; font-size:13px;">${opts}</select>
+        <input id="aucPrice_${idx}" type="number" min="10" step="5" value="20" class="text-input" style="width:74px; padding:4px 6px; font-size:13px;">
+        <button class="btn purple" style="padding:6px 10px; font-size:13px;" onclick="awardAuction(${idx})">成交！</button>`;
+    }
+    itemsEl.appendChild(row);
+  });
+
+  const teamsEl = document.getElementById('auctionTeams');
+  teamsEl.innerHTML = '';
+  auctionTeams.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'team-card';
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>${t.name}</strong>
+        <span class="money">${t.money} 萬</span>
+      </div>
+      <div style="font-size:13px; color:var(--muted); margin-top:4px;">
+        得標項目：${t.won.length ? t.won.join('、') : '尚未得標'}
+      </div>`;
+    teamsEl.appendChild(card);
+  });
+}
+function awardAuction(idx) {
+  const teamId = Number(document.getElementById(`aucTeam_${idx}`).value);
+  const price = Number(document.getElementById(`aucPrice_${idx}`).value);
+  const team = auctionTeams.find(t => t.id === teamId);
+  if (!team || isNaN(price) || price <= 0) return;
+  if (price > team.money) {
+    alert(`${team.name} 只剩下 ${team.money} 萬元，預算不夠喔！`);
+    return;
+  }
+  team.money -= price;
+  team.won.push(`${auctionState[idx].title} (${price}萬)`);
+  auctionState[idx].winnerId = teamId;
+  auctionState[idx].price = price;
+  renderAuction();
+}
+function addAuctionTeam() {
+  const n = auctionTeams.length + 1;
+  auctionTeams.push({ id: Date.now(), name: `第 ${n} 組`, money: 100, won: [] });
+  renderAuction();
+}
+function resetAuction() {
+  auctionTeams = [
+    { id: 1, name: '第 1 組', money: 100, won: [] },
+    { id: 2, name: '第 2 組', money: 100, won: [] },
+    { id: 3, name: '第 3 組', money: 100, won: [] },
+    { id: 4, name: '第 4 組', money: 100, won: [] }
+  ];
+  auctionState = defaultAuctionItems.map(t => ({ title: t, winnerId: null, price: 0 }));
+  renderAuction();
+}
+renderAuction();
+
+// ========== 教師評量檢核小幫手 ==========
+const evalSchemas = {
+  low: {
+    cols: ['覺察情緒', '正向表達', '尊重差異', '情緒調節'],
+    levels: [
+      { k: 'A', label: 'A', cls: 'on-good' },
+      { k: 'B', label: 'B', cls: 'on-mid' },
+      { k: 'C', label: 'C', cls: 'on-need' }
+    ]
+  },
+  mid: {
+    cols: ['挫折覺察', '同理行動', '換位語言', '討論合作'],
+    levels: [
+      { k: 'A', label: 'A', cls: 'on-good' },
+      { k: 'B', label: 'B', cls: 'on-mid' },
+      { k: 'C', label: 'C', cls: 'on-need' }
+    ]
+  },
+  high: {
+    cols: ['投入思考', '理性表達', '尊重傾聽', '感恩行動'],
+    levels: [
+      { k: '✓', label: '✓', cls: 'on-good' },
+      { k: '△', label: '△', cls: 'on-mid' },
+      { k: '!', label: '!', cls: 'on-need' }
+    ]
+  }
+};
+const STORAGE_KEY = 'life_edu_eval_v1';
+let evalData = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+  low: [{ name: '01 範例學生', scores: ['A', 'A', 'A', 'B'], note: '' }, { name: '02 範例學生', scores: ['B', 'B', 'A', 'C'], note: '' }],
+  mid: [{ name: '01 範例學生', scores: ['A', 'A', 'B', 'A'], note: '' }],
+  high: [{ name: '01 範例學生', scores: ['✓', '✓', '✓', '△'], note: '' }]
+};
+
+function saveEval() { localStorage.setItem(STORAGE_KEY, JSON.stringify(evalData)); }
+function switchEvalGrade() { renderEval(); }
+
+function renderEval() {
+  const g = document.getElementById('evalGrade').value;
+  const schema = evalSchemas[g];
+  const rows = evalData[g];
+
+  // stats
+  let totalCells = 0, goodCount = 0, needCount = 0;
+  rows.forEach(r => r.scores.forEach(s => {
+    if (s) totalCells++;
+    if (s === schema.levels[0].k) goodCount++;
+    if (s === schema.levels[2].k) needCount++;
+  }));
+  const pct = totalCells ? Math.round((goodCount / totalCells) * 100) : 0;
+  document.getElementById('evalStats').innerHTML = `
+    <div class="stat-box">紀錄人數：${rows.length} 人</div>
+    <div class="stat-box">穩定達成率：${pct}%</div>
+    <div class="stat-box">需個別關注：${needCount} 項</div>`;
+
+  let html = `<thead><tr><th>座號 / 姓名</th>${schema.cols.map(c => `<th>${c}</th>`).join('')}<th>觀察備註</th><th class="no-print">刪除</th></tr></thead><tbody>`;
+  rows.forEach((r, ri) => {
+    html += `<tr><td class="name-cell"><strong>${r.name}</strong></td>`;
+    schema.cols.forEach((_, ci) => {
+      const btns = schema.levels.map(lv =>
+        `<button class="lvl-btn ${r.scores[ci] === lv.k ? lv.cls : ''}" onclick="setEvalScore('${g}',${ri},${ci},'${lv.k}')">${lv.label}</button>`
+      ).join('');
+      html += `<td>${btns}</td>`;
+    });
+    html += `<td><input class="text-input" style="width:100%; min-width:120px; padding:4px 8px; font-size:13px;" value="${(r.note || '').replace(/"/g, '&quot;')}" onchange="setEvalNote('${g}',${ri},this.value)" placeholder="備註…"></td>`;
+    html += `<td class="no-print"><button class="lvl-btn" onclick="delEvalStudent('${g}',${ri})">✕</button></td></tr>`;
+  });
+  html += '</tbody>';
+  document.getElementById('evalTable').innerHTML = html;
+}
+function setEvalScore(g, ri, ci, val) {
+  evalData[g][ri].scores[ci] = evalData[g][ri].scores[ci] === val ? '' : val;
+  saveEval(); renderEval();
+}
+function setEvalNote(g, ri, val) {
+  evalData[g][ri].note = val; saveEval();
+}
+function addEvalStudent() {
+  const g = document.getElementById('evalGrade').value;
+  const input = document.getElementById('newStudentName');
+  const name = input.value.trim();
+  if (!name) return;
+  evalData[g].push({ name, scores: ['', '', '', ''], note: '' });
+  input.value = '';
+  saveEval(); renderEval();
+}
+function delEvalStudent(g, ri) {
+  evalData[g].splice(ri, 1); saveEval(); renderEval();
+}
+function clearEvalGrade() {
+  const g = document.getElementById('evalGrade').value;
+  if (!confirm('確定要清空此年段的紀錄嗎？')) return;
+  evalData[g] = []; saveEval(); renderEval();
+}
+function exportEvalCSV() {
+  const g = document.getElementById('evalGrade').value;
+  const schema = evalSchemas[g];
+  const header = ['座號姓名', ...schema.cols, '觀察備註'].join(',');
+  const lines = evalData[g].map(r => [r.name, ...r.scores, (r.note || '').replace(/,/g, '，')].map(v => `"${v}"`).join(','));
+  const csv = '\uFEFF' + [header, ...lines].join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `生命教育評量檢核_${g}.csv`;
+  a.click();
+}
+renderEval();
+</script>
+</body>
+</html>

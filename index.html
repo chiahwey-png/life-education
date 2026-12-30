@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國小生命教育教材・遊戲與評量中心</title>
+<style>
+  :root {
+    --bg: #FFF9F2;
+    --card: #FFFFFF;
+    --text: #2E2A27;
+    --muted: #6E655E;
+    --border: #EADFD2;
+    --primary: #E07A5F;
+    --secondary: #3D7E80;
+    --purple: #6A5D9E;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    background: linear-gradient(135deg, #FFF0DF 0%, #FFE4CF 55%, #E7F4F1 100%);
+    border-bottom: 2px solid var(--border);
+    padding: 40px 20px 32px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 36px); color: #3B2E26; }
+  header p { margin: 0 auto; max-width: 680px; color: var(--muted); font-size: 16px; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 56px; }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .action-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 2.5px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 8px 22px rgba(80,55,35,0.08);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .action-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+  .action-card.print:hover { border-color: var(--secondary); }
+  .action-card .icon { font-size: 40px; }
+  .action-card h2 { margin: 8px 0 6px; font-size: 21px; }
+  .action-card p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+  .cta {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #FFF;
+    background: var(--primary);
+  }
+  .action-card.print .cta { background: var(--secondary); }
+  .grade-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .grade-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .b-low { background: #FFE6CC; color: #8A4528; }
+  .b-mid { background: #DCF2F1; color: #235E60; }
+  .b-high { background: #EDE8FA; color: #4E4082; }
+  .grade-card h3 { margin: 4px 0 8px; font-size: 18px; }
+  .grade-card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 13.5px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--secondary); font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>🌱 國小生命教育教材・遊戲與評量中心</h1>
+    <p>對應台灣十二年國教生命教育議題（生E1–生E7），把抽象的生命教育變成「摸得到、玩得到、感覺得到」的課堂體驗、遊戲與多元檢核工具。</p>
+  </header>
+
+  <main>
+    <div class="hero-actions">
+      <a class="action-card" href="./04_互動遊戲與可列印教具/生命教育互動遊戲盒.html">
+        <div class="icon">🎮</div>
+        <h2>生命教育互動遊戲盒</h2>
+        <p>適合教室大螢幕投影或平板操作！內含低年級舉牌投票與呼吸轉盤、中年級需要／想要分類與同理挑戰、高年級生命背包與拍賣會看板，以及可匯出 CSV 的教師評量檢核表。</p>
+        <span class="cta">立即開始互動遊戲 →</span>
+      </a>
+      <a class="action-card print" href="./04_互動遊戲與可列印教具/可列印卡牌與學習單_A4列印版.html">
+        <div class="icon">🖨️</div>
+        <h2>可列印卡牌與學習單（A4 版）</h2>
+        <p>共 6 頁 A4 排版，含虛線剪裁線 ✂！打開後按 Ctrl+P 即可印出情緒臉譜卡、安撫卡、情境卡、需要／想要卡、生命背包小卡、100 萬拍賣代幣、學習單與感謝明信片。</p>
+        <span class="cta">開啟 A4 列印預覽 →</span>
+      </a>
+    </div>
+
+    <div class="grade-grid">
+      <div class="grade-card">
+        <span class="badge b-low">低年級（1–2 年級）｜生E2・生E3・生E7</span>
+        <h3>情緒怪獸與不一樣的我</h3>
+        <ul>
+          <li>遊戲：情緒怪獸大變身、氣球不落地</li>
+          <li>工具：魔法安撫轉盤、4-4 呼吸小幫手</li>
+          <li>評量：圖像自評表、天氣瓶規準與行為檢核</li>
+        </ul>
+      </div>
+      <div class="grade-card">
+        <span class="badge b-mid">中年級（3–4 年級）｜生E1・生E5・生E6・生E7</span>
+        <h3>卡關大作戰：挫折與同理站</h3>
+        <ul>
+          <li>體驗：非慣用手挑戰、盲人與導引</li>
+          <li>遊戲：需要 vs. 想要分類、同理換句話說</li>
+          <li>評量：4 分 Rubric、資源圓餅圖、組員互評</li>
+        </ul>
+      </div>
+      <div class="grade-card">
+        <span class="badge b-high">高年級（5–6 年級）｜生E1・生E4–生E7</span>
+        <h3>人生無限公司：生命背包</h3>
+        <ul>
+          <li>體驗：生命背包（9→6→3 反扣捨棄）</li>
+          <li>遊戲：人生拍賣會（100 萬資源競標）</li>
+          <li>評量：思辨規準、傾聽檢核、感謝明信片</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    完整 Markdown 教案、帶領手冊與評量檢核表請見 <a href="https://github.com/chiahwey-png/life-education" target="_blank" rel="noopener">GitHub 儲存庫（chiahwey-png/life-education）</a>
+  </footer>
+</body>
+</html>
